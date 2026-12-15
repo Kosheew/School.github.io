@@ -71,6 +71,7 @@ build.py                    збирач: валідує контент, рен�
 | Інклюзія | `/inclusion/` | `pages/inclusion.html` |
 | Психолог | `/psychologist/` | `pages/psychologist.html` |
 | Розклад уроків | `/schedule/` | `pages/schedule.html` |
+| Група подовженого дня | `/gpd/` | `pages/gpd.html` |
 
 Старі адреси (`indexPfd.html`, `student 5 - 9.html`, `Bullying.html`…) автоматично переадресовують на нові.
 

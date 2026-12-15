@@ -94,6 +94,8 @@ content:
             - { value: useful, label: Корисна інформація }
             - { value: integrity, label: Академічна доброчесність }
             - { value: criteria, label: Критерії оцінювання (5–9) }
+            - { value: gpd, label: Група подовженого дня (ГПД) }
+            - { value: library, label: Шкільна бібліотека }
       - name: file
         label: PDF-файл
         type: file

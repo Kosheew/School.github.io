@@ -1,0 +1,197 @@
+{% extends "layouts/base.html" %}
+{% import "partials/macros.html" as m %}
+{% block main %}
+{% set docs = site.docs("library") %}
+{% set info_docs = docs | selectattr("featured") | list %}
+{% set books = docs | rejectattr("featured") | list %}
+{% set img = "static/media/img/library/" %}
+{% set mon_url = "https://mon.gov.ua/osvita-2/zagalna-serednya-osvita/osvitni-programi/modelni-navchalni-programi-dlya-5-9-klasiv-novoi-ukrainskoi-shkoli-zaprovadzhuyutsya-poetapno-z-2022-roku" %}
+{{ m.hero("Шкільна бібліотека", "Спільний простір для читання, навчання й пошуку інформації. Щиро запрошуємо до бібліотеки гімназії!", img ~ "chytalnyi-zal.jpg", [("Про гімназію", None), ("Бібліотека", None)], eyebrow="Працюємо з 1957 року") }}
+
+<nav class="section lib-nav" aria-label="Розділи сторінки">
+  <div class="container chips chips--center">
+    <a class="chip" href="#about"><i class="fa-solid fa-book-open-reader"></i> Наша бібліотека</a>
+    <a class="chip" href="#informs"><i class="fa-solid fa-bullhorn"></i> Бібліотека інформує</a>
+    <a class="chip" href="#students"><i class="fa-solid fa-user-graduate"></i> Учням</a>
+    <a class="chip" href="#teachers"><i class="fa-solid fa-person-chalkboard"></i> Педагогам</a>
+  </div>
+</nav>
+
+<section class="section" id="about">
+  <div class="container stack">
+    <article class="card card--split" data-reveal>
+      <img class="card__img" src="{{ url(img ~ 'bibliotekar.jpg') }}" alt="Бібліотекар гімназії Наталія Проволовська" loading="lazy">
+      <div class="card__body">
+        <p class="eyebrow">Наша бібліотека</p>
+        <h2 class="h2">Книги, тиша й затишок</h2>
+        <p>Фастівська середня школа № 7 уперше відчинила двері 31 серпня 1957 року на вулиці Трилісській — тоді в ній навчалося 547 учнів. Того ж року заснували й бібліотеку. З 1 вересня 1978 року школа працює в новому приміщенні на Казнівці, а сьогодні це Фастівська гімназія № 7 імені Героя України Євгенія Лемешенка.</p>
+        <p><strong>Бібліотекар:</strong> Проволовська Наталія Володимирівна — бібліотекар закладу освіти, спеціаліст І категорії.</p>
+        <dl class="facts lib-facts">
+          {% for n, label in [("124 м²", "загальна площа"), ("30 місць", "у читальному залі (69 м²)"), ("20 м²", "абонемент"), ("45 м²", "книгосховище підручників")] %}
+          <div class="fact"><dt>{{ label }}</dt><dd>{{ n }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card" data-reveal>
+        <h2 class="card__h"><i class="fa-regular fa-clock"></i> Графік роботи</h2>
+        <ul class="checklist">
+          <li><span><strong>Понеділок – п’ятниця:</strong> з 8:00 до 16:00</span></li>
+          <li><span><strong>Вихідні дні:</strong> субота, неділя</span></li>
+          <li><span><strong>Останній робочий день місяця</strong> — санітарний день</span></li>
+        </ul>
+        <p class="muted">У бібліотеці — відкриті книжкові фонди: книги можна вибирати просто з полиць.</p>
+      </article>
+      <div class="gallery lib-gallery" data-reveal style="--i: 1">
+        <img src="{{ url(img ~ 'chytalnyi-zal.jpg') }}" alt="Читальний зал бібліотеки" loading="lazy" data-zoom>
+        <img src="{{ url(img ~ 'abonement.jpg') }}" alt="Абонемент і відкриті книжкові фонди" loading="lazy" data-zoom>
+        <img src="{{ url(img ~ 'novi-knyhy.jpg') }}" alt="Виставка нових книг і підручників" loading="lazy" data-zoom>
+      </div>
+    </div>
+
+    <article class="card card--split" data-reveal>
+      <img class="card__img lib-poster" src="{{ url(img ~ 'pravyla.jpg') }}" alt="Плакат «Правила користування бібліотекою»" loading="lazy" data-zoom>
+      <div class="card__body">
+        <h2 class="card__h"><i class="fa-solid fa-scroll"></i> Правила користування бібліотекою</h2>
+        <ul class="checklist">
+          <li><span><strong>Запис.</strong> Учні записуються до бібліотеки за порядком, встановленим у гімназії. Щоб узяти книгу, зверніться до бібліотекаря.</span></li>
+          <li><span><strong>Бережіть книги.</strong> Не загинайте й не виривайте сторінки, не малюйте й не пишіть у книгах.</span></li>
+          <li><span><strong>Повертайте вчасно.</strong> Потрібно довше — повідомте бібліотекаря. Не передавайте книги іншим без його відома.</span></li>
+          <li><span><strong>Загубили чи пошкодили?</strong> Скажіть про це якнайшвидше.</span></li>
+          <li><span><strong>Тиша й повага</strong> до працівників, інших читачів і майна бібліотеки.</span></li>
+          <li><span><strong>Комп’ютер та інтернет</strong> — з навчальною метою й за правилами безпечної поведінки.</span></li>
+          <li><span><strong>Підручники</strong> зберігайте охайно й здавайте наприкінці навчального року у визначений термін.</span></li>
+        </ul>
+        <p class="muted">Бережливе ставлення до книги допомагає зберегти її для наступних читачів.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint" id="informs">
+  <div class="container stack">
+    {{ m.section_head("Бібліотека інформує", "Книжкові виставки 2026–2027 н. р.", "Натисніть на фото, щоб роздивитися виставку ближче.") }}
+    <div class="lib-expos">
+      {% for t, d in [
+        ("Моя незламна Україна", "До Міжнародного дня миру — книги, що пропонують замислитися над питанням війни та миру."),
+        ("Чарівна Фастівщина", "До Дня міста — краєзнавчі матеріали про 636-річний Фастів та його людей."),
+        ("Степ і воля — козацька доля", "До Дня українського козацтва та Дня захисників і захисниць України."),
+        ("Хто вмирає в боротьбі, у серцях живе навіки", "До Дня Гідності та Свободи — про події Майдану та Героїв Небесної Сотні."),
+        ("Пам’ятаємо минуле заради майбутнього", "До Дня пам’яті жертв голодоморів — книги, фото й документи про 1932–1933 роки."),
+        ("Магія зимових свят", "Найкращі зимові історії, що перетворять звичайний вечір на маленьке свято."),
+      ] %}
+      <figure class="lib-expo" data-reveal style="--i: {{ loop.index0 % 3 }}">
+        <img src="{{ url(img ~ 'vystavka-' ~ loop.index ~ '.jpg') }}" alt="Книжкова виставка «{{ t }}»" loading="lazy" data-zoom>
+        <figcaption><strong>«{{ t }}»</strong><span>{{ d }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <article class="card card--split" data-reveal>
+      <img class="card__img" src="{{ url(img ~ 'misiachnyk.jpg') }}" alt="Виставка до Всеукраїнського місячника шкільних бібліотек" loading="lazy" data-zoom>
+      <div class="card__body">
+        <span class="badge badge--pulse"><i class="fa-solid fa-star"></i> Жовтень 2026</span>
+        <h2 class="h3">Всеукраїнський місячник шкільних бібліотек</h2>
+        <p>Гасло: <strong>«Сучасна українська дитяча література: безпечний провідник у стабільний світ»</strong>. Виставки про Галину Малик, Сашка Дерманського, Тараса Прохаська та Івана Андрусяка, книги-білінгви, «Казкарка з Фастова», презентація книги Валентини Вздульської «Фотофан» і голосні читання книги «Листи на війну. Діти пишуть солдатам», яку створила зокрема випускниця нашої школи.</p>
+        <div class="row">
+          {% for d in info_docs %}
+          <a class="btn{{ ' btn--soft' if not loop.first }}" href="{{ url(d.file) }}" data-pdf data-pdf-title="{{ d.title }}"><i class="fa-regular fa-eye"></i> {{ "Виставки року" if "vystavky" in d.file else "Місячник 2026" }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="students">
+  <div class="container stack">
+    {{ m.section_head("Учням", "Підручники онлайн і програмова література") }}
+    <div class="grid-2">
+      <article class="card card--media" data-reveal>
+        <img class="card__img card__img--top" src="{{ url(img ~ 'card-pidruchnyky.jpg') }}" alt="" loading="lazy">
+        <div class="card__body">
+          <h3 class="card__h"><i class="fa-solid fa-tablet-screen-button"></i> Електронні підручники НУШ</h3>
+          <p>Для навчання вдома, повторення та підготовки до уроків. Обирайте клас і предмет та звіряйте автора й назву з тими, за якими навчається ваш клас.</p>
+          <div class="row">
+            <a class="btn btn--sm" href="https://shkola.in.ua/pidruchnyky/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Підручники 1–11 класів</a>
+            <a class="btn btn--soft btn--sm" href="{{ mon_url }}" target="_blank" rel="noopener">Програми МОН 5–9</a>
+          </div>
+        </div>
+      </article>
+      <article class="card card--media" data-reveal style="--i: 1">
+        <img class="card__img card__img--top" src="{{ url(img ~ 'card-saity.jpg') }}" alt="" loading="lazy">
+        <div class="card__body">
+          <h3 class="card__h"><i class="fa-solid fa-globe"></i> Сайти та блоги бібліотек для дітей</h3>
+          <ul class="lib-links">
+            {% for name, href, d in [
+              ("Національна бібліотека України для дітей", "https://chl.kiev.ua/", "новини, проєкти, рекомендації"),
+              ("Каталог сайтів і блогів дитячих бібліотек", "https://chl.kiev.ua/default.aspx?id=68", "бібліотеки всіх областей"),
+              ("Електронна бібліотека НБУ для дітей", "https://uhb.chl.kiev.ua/", "інтерактивні та аудіокниги"),
+              ("Блог «НБУшка»", "https://nbukids.wordpress.com/", "цікаві факти й книжкові матеріали"),
+              ("Київська обласна бібліотека для дітей", "https://child-library.kiev.ua/", "конкурси, мультимедійні книги"),
+              ("Миколаївська обласна бібліотека для дітей", "https://mykoodb.org.ua/", "електронні ресурси"),
+              ("Рівненська обласна бібліотека для дітей", "https://www.rdobd.com.ua/", "книжкові та освітні матеріали"),
+              ("УкрЛіб", "https://www.ukrlib.com.ua/", "тексти творів і біографії"),
+              ("Чтиво", "https://chtyvo.org.ua/", "електронна бібліотека"),
+            ] %}
+            <li><a href="{{ href }}" target="_blank" rel="noopener">{{ name }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> <span class="muted">— {{ d }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div>
+      <h3 class="h3" data-reveal><i class="fa-solid fa-book"></i> Програмова література 5–9 класів</h3>
+      <p class="muted" data-reveal>Перелік творів може відрізнятися залежно від модельної програми, яку обрав учитель, і підручника класу. Точний список — у програмі вашого класу (<a href="{{ mon_url }}" target="_blank" rel="noopener">модельні програми МОН</a>).</p>
+      {% set ukr = {
+        5: ["Українські народні казки, легенди та перекази", "Іван Франко «Фарбований Лис»", "Василь Королів-Старий «Хуха-Моховинка»", "Євген Гуцало «Лось»", "Микола Вінграновський «Сіроманець»", "Павло Тичина «Не бував ти у наших краях»"],
+        6: ["Леся Українка «Як дитиною, бувало…»", "Тарас Шевченко «За сонцем хмаронька пливе»", "Іван Франко «Гімн»", "Ярослав Стельмах «Митькозавр із Юрківки»", "Всеволод Нестайко «Тореадори з Васюківки»", "Леся Воронина «Таємне Товариство боягузів»"],
+        7: ["Тарас Шевченко «Мені тринадцятий минало», «Тополя»", "Іван Франко «Захар Беркут»", "Андрій Чайковський «За сестрою»", "Григір Тютюнник «Климко», «Дивак»", "Олександр Гаврош «Неймовірні пригоди Івана Сили»"],
+        8: ["Тарас Шевченко «Думи мої, думи мої»", "Марко Вовчок «Інститутка»", "Іван Нечуй-Левицький «Микола Джеря»", "Михайло Коцюбинський «Дорогою ціною»", "Леся Українка «Лісова пісня»", "Ольга Кобилянська «Valse mélancolique»"],
+        9: ["«Слово о полку Ігоревім»", "Іван Котляревський «Енеїда», «Наталка Полтавка»", "Григорій Квітка-Основ’яненко «Маруся»", "Тарас Шевченко «Катерина», «Наймичка»", "Пантелеймон Куліш «Чорна рада»", "Іван Карпенко-Карий «Сто тисяч»"],
+      } %}
+      {% set zar = {
+        5: ["Езоп. Байки", "Шарль Перро «Попелюшка»", "Брати Грімм «Пані Метелиця»", "Ганс Крістіан Андерсен «Снігова королева»", "Льюїс Керролл «Аліса в Країні Див»", "Редьярд Кіплінг «Мауглі»"],
+        6: ["Гомер «Іліада» (уривки)", "Джек Лондон «Жага до життя»", "Чарльз Діккенс «Різдвяна пісня в прозі»", "Елеонор Портер «Полліанна»", "Жуль Верн «П’ятнадцятирічний капітан»", "Рей Бредбері «Усмішка»"],
+        7: ["Роберт Льюїс Стівенсон «Балада про вересовий трунок»", "Джек Лондон «Біле Ікло»", "Ернест Сетон-Томпсон «Лобо»", "Антуан де Сент-Екзюпері «Маленький принц»", "Артур Конан Дойл. Оповідання про Шерлока Холмса", "О. Генрі «Останній листок»"],
+        8: ["Гомер «Одіссея»", "Данте Аліг’єрі «Божественна комедія» (уривки)", "Вільям Шекспір «Ромео і Джульєтта»", "Йоганн Вольфганг Ґете «Фауст» (уривки)", "Фрідріх Шиллер «Рукавичка»", "Джордж Байрон «Мазепа»"],
+        9: ["Данте Аліг’єрі «Божественна комедія»", "Мігель де Сервантес «Дон Кіхот»", "Вільям Шекспір «Гамлет»", "Йоганн Вольфганг Ґете «Фауст»", "Фрідріх Шиллер «Вільгельм Телль»", "Джейн Остін «Гордість і упередження»", "Віктор Гюго «Собор Паризької Богоматері»", "Оскар Вайлд «Портрет Доріана Ґрея»"],
+      } %}
+      <div class="lib-reading">
+        {% for g in [5, 6, 7, 8, 9] %}
+        <details class="violation lib-grade" data-reveal style="--i: {{ loop.index0 }}"{% if loop.first %} open{% endif %}>
+          <summary><span class="violation__icon">{{ g }}</span><span class="violation__title">{{ g }} клас</span><i class="fa-solid fa-plus violation__toggle" aria-hidden="true"></i></summary>
+          <div class="violation__body grid-2">
+            <div><p class="lib-reading__h">🇺🇦 Українська література</p><ul>{% for t in ukr[g] %}<li>{{ t }}</li>{% endfor %}</ul></div>
+            <div><p class="lib-reading__h">🌍 Зарубіжна література</p><ul>{% for t in zar[g] %}<li>{{ t }}</li>{% endfor %}</ul></div>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="callout" data-reveal>
+      <span class="callout__icon"><i class="fa-solid fa-shield-halved"></i></span>
+      <div>
+        <h3 class="h3">Як безпечно користуватися онлайн-ресурсами</h3>
+        <ul class="checklist">
+          <li><span>Переходьте за посиланнями з офіційних сайтів бібліотек, закладів освіти й державних установ.</span></li>
+          <li><span>Не вводьте на незнайомих сайтах особисті дані, паролі чи платіжну інформацію.</span></li>
+          <li><span>Перевіряйте автора, назву та рік видання підручника чи матеріалу.</span></li>
+          <li><span>Поважайте авторське право: зазначайте автора та джерело.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tint" id="teachers">
+  <div class="container">
+    {{ m.section_head("Педагогам", "Результати вибору підручників 1–9 класів", "Рішення педагогічної ради гімназії про вибір підручників для кожного класу.") }}
+    {{ m.doc_list(books) }}
+  </div>
+</section>
+{% endblock %}
