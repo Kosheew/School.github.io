@@ -6,11 +6,11 @@
 {% set books = docs | rejectattr("featured") | list %}
 {% set img = "static/media/img/library/" %}
 {% set mon_url = "https://mon.gov.ua/osvita-2/zagalna-serednya-osvita/osvitni-programi/modelni-navchalni-programi-dlya-5-9-klasiv-novoi-ukrainskoi-shkoli-zaprovadzhuyutsya-poetapno-z-2022-roku" %}
-{{ m.hero("Шкільна бібліотека", "Спільний простір для читання, навчання й пошуку інформації. Щиро запрошуємо до бібліотеки гімназії!", img ~ "chytalnyi-zal.jpg", [("Про гімназію", None), ("Бібліотека", None)], eyebrow="Працюємо з 1957 року") }}
+{{ m.hero("Наша бібліотека", "Шановні читачі! Щиро запрошуємо до бібліотеки гімназії — спільного простору для читання, навчання й пошуку інформації.", img ~ "chytalnyi-zal.jpg", [("Про гімназію", None), ("Наша бібліотека", None)], eyebrow="Працюємо з 1957 року") }}
 
 <nav class="section lib-nav" aria-label="Розділи сторінки">
   <div class="container chips chips--center">
-    <a class="chip" href="#about"><i class="fa-solid fa-book-open-reader"></i> Наша бібліотека</a>
+    <a class="chip" href="#about"><i class="fa-solid fa-book-open-reader"></i> Про бібліотеку</a>
     <a class="chip" href="#informs"><i class="fa-solid fa-bullhorn"></i> Бібліотека інформує</a>
     <a class="chip" href="#students"><i class="fa-solid fa-user-graduate"></i> Учням</a>
     <a class="chip" href="#teachers"><i class="fa-solid fa-person-chalkboard"></i> Педагогам</a>
@@ -37,11 +37,7 @@
     <div class="grid-2">
       <article class="card" data-reveal>
         <h2 class="card__h"><i class="fa-regular fa-clock"></i> Графік роботи</h2>
-        <ul class="checklist">
-          <li><span><strong>Понеділок – п’ятниця:</strong> з 8:00 до 16:00</span></li>
-          <li><span><strong>Вихідні дні:</strong> субота, неділя</span></li>
-          <li><span><strong>Останній робочий день місяця</strong> — санітарний день</span></li>
-        </ul>
+        <img class="lib-schedule" src="{{ url(img ~ 'hrafik-roboty.jpg') }}" alt="Графік роботи бібліотеки: понеділок – п’ятниця з 8:00 до 16:00; вихідні дні — субота, неділя; останній робочий день місяця — санітарний день" loading="lazy" data-zoom>
         <p class="muted">У бібліотеці — відкриті книжкові фонди: книги можна вибирати просто з полиць.</p>
       </article>
       <div class="gallery lib-gallery" data-reveal style="--i: 1">
